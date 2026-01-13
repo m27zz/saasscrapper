@@ -1,0 +1,51 @@
+# SaaS Scrapper Configuration
+# Tweak these values to find the anti-detection sweet spot
+
+scraper:
+  # Target URLs
+  targets:
+    profitable_saas: "https://app.acquire.com/profitable-saas"
+    criteria: "https://app.acquire.com/criteria"
+    recommended: "https://app.acquire.com/recommended-by-views"
+
+  # Human-like behavior settings
+  delays:
+    min_page_delay: 3.0      # Minimum seconds between pages
+    max_page_delay: 8.0      # Maximum seconds between pages
+    min_action_delay: 0.5    # Minimum seconds between actions
+    max_action_delay: 2.0    # Maximum seconds between actions
+    scroll_delay: 0.3        # Seconds between scroll steps
+
+  # Session limits (safety first)
+  limits:
+    max_pages_per_session: 30    # Stop after N pages
+    max_listings_per_run: 50     # Total listings to capture
+    cooldown_minutes: 30         # Wait time if rate limited
+
+  # Browser settings
+  browser:
+    headless: false              # Set true for stealth, false for debug
+    slow_mo: 50                  # Milliseconds to slow down actions
+    viewport_width: 1920
+    viewport_height: 1080
+
+# Scoring weights (0-100 scale)
+scoring:
+  weights:
+    profit_margin: 25            # High margin = good
+    multiple: 25                 # Low multiple = good value
+    recurring_revenue: 20        # MRR > one-time
+    age_months: 15               # Older = more stable
+    revenue_trend: 15            # Growing > declining
+
+  thresholds:
+    min_margin_pct: 50           # Below this = red flag
+    max_multiple: 4.0            # Above this = overpriced
+    min_age_months: 12           # Below this = risky
+    min_recurring_pct: 60        # Below this = volatile
+
+# Storage
+storage:
+  database: "data/listings.db"
+  raw_html_dir: "data/html_dumps"
+  export_dir: "data/exports"

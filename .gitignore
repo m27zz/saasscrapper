@@ -71,3 +71,8 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Scraped data (keep structure, ignore content)
+data/html_dumps/
+data/exports/
+data/*.db
