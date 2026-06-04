@@ -76,3 +76,5 @@ logs/
 data/html_dumps/
 data/exports/
 data/*.db
+# Junk
+.codex

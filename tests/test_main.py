@@ -1,7 +1,7 @@
 """Tests for main module"""
 
 import pytest
-from main import Config
+from src.main import Config
 
 
 def test_config():

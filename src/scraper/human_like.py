@@ -35,6 +35,25 @@ class HumanLikeBehavior:
             # Random scroll distance
             scroll_distance = random.randint(200, 500)
             await page.mouse.wheel(0, scroll_distance)
+            # Some pages use a custom scrolling container instead of window.
+            await page.evaluate(
+                """(distance) => {
+                    window.scrollBy(0, distance);
+
+                    const candidates = [...document.querySelectorAll("div, main, section")];
+                    const scrollables = candidates.filter((el) => {
+                        const style = window.getComputedStyle(el);
+                        const isScrollable = /(auto|scroll)/.test(style.overflowY);
+                        return isScrollable && el.scrollHeight > el.clientHeight;
+                    });
+
+                    if (scrollables.length > 0) {
+                        scrollables.sort((a, b) => b.scrollHeight - a.scrollHeight);
+                        scrollables[0].scrollBy(0, distance);
+                    }
+                }""",
+                scroll_distance,
+            )
             await asyncio.sleep(self.scroll_delay + random.uniform(0, 0.3))
 
     async def random_mouse_move(self, page: Page):
